@@ -37,6 +37,8 @@ removed from the repository is removed from `~/.claude/rules/` on the next run.
   to let the installer take it over.
 - `--pull` (`-Pull`) runs `git pull --ff-only` first. Running `./install.sh --pull` from a
   Claude Code `SessionStart` hook keeps the rules up to date.
+- `--dry-run` (`-WhatIf`) prints what would change and changes nothing.
+- `./install.sh --help` (`Get-Help ./install.ps1 -Detailed`) lists every option.
 
 ## Recommended settings
 
