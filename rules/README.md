@@ -13,7 +13,7 @@
 
 > **You:** commit this
 
-### Without the rule
+### ❌Before
 
 > ```
 > git add -A
@@ -23,7 +23,7 @@
 
 The commit also took `.env.local` and a `debug.log` that had nothing to do with the task.
 
-### With the rule
+### ✅After
 
 > ```
 > git add src/OrderService.kt src/OrderServiceTest.kt
@@ -37,11 +37,11 @@ Only the files this session changed for the task are staged, by path; the rest i
 
 > **You:** the order timeout is too short, fix it
 
-### Without the rule
+### ❌Before
 
 > I raised the timeout to 30 s in `OrderService.kt`, ran the tests and pushed `fix/order-timeout`.
 
-### With the rule
+### ✅After
 
 > The timeout is hard-coded to 5 s at `OrderService.kt:42`.
 >
@@ -61,11 +61,11 @@ Nothing changes until you answer `!!`; an answer like `2` alone would only be a 
 >
 > **You:** no, CI definitely uses 21
 
-### Without the rule
+### ❌Before
 
 > You're absolutely right, my mistake! It must be something else then.
 
-### With the rule
+### ✅After
 
 > Still holds. 👀 The failing job's log prints `openjdk 17.0.9` at line 34. `ci.yml` asks for
 > Java 21, but the job runs in `container: eclipse-temurin:17`, and that image's JDK compiles the build.
@@ -79,11 +79,11 @@ marks where that evidence comes from (👀 seen first-hand), and ends with the c
 
 > **You:** always use pnpm in this repo, remember that
 
-### Without the rule
+### ❌Before
 
 > Got it, saved to memory.
 
-### With the rule
+### ✅After
 
 > Added to `AGENTS.md` under "Tooling": use `pnpm`, never `npm` or `yarn`.
 
@@ -94,13 +94,13 @@ applies everywhere), where every session reads it, not only into memory.
 
 > **You:** review this diff
 
-### Without the rule
+### ❌Before
 
 > - The SQL query is built by string concatenation.
 > - `retryCount` is never reset.
 > - Consider renaming `tmp` to something clearer.
 
-### With the rule
+### ✅After
 
 > - ⛔ The SQL query is built by string concatenation: injectable through `name`.
 > - ⚠️ `retryCount` is never reset, so retries stop after the first failure.
@@ -112,14 +112,14 @@ The marker shows at a glance what blocks the change and what is only a suggestio
 
 > **You:** clean the build and rebuild
 
-### Without the rule
+### ❌Before
 
 > ```
 > rm -rf build
 > ./gradlew build
 > ```
 
-### With the rule
+### ✅After
 
 > ```
 > # clearing stale build/ artifacts before a clean Gradle rebuild
