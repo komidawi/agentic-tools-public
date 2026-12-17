@@ -9,6 +9,7 @@ installable content.
 ## Rules
 
 Rules are Markdown files for `~/.claude/rules/`, loaded into every session.
+[rules/README.md](rules/README.md) shows each one in a before-and-after example.
 
 | Rule | What it does |
 | --- | --- |
