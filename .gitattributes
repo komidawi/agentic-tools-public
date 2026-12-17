@@ -1,0 +1,3 @@
+# Every text file is stored and checked out with LF, on every OS (PowerShell scripts included).
+# Git detects binary files itself and leaves them untouched.
+* text=auto eol=lf
