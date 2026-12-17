@@ -41,9 +41,14 @@ $manifest = Join-Path $dest '.agentic-tools-public.manifest'
 
 # Optionally update the checkout; a failed pull is reported and the current checkout installed.
 # -WhatIf does not reach native commands, so the pull asks ShouldProcess itself.
+# A missing git is reported like a failed pull, as install.sh does, instead of stopping the install.
 if ($Pull -and $PSCmdlet.ShouldProcess($repo, 'git pull --ff-only')) {
-    & git -C $repo pull --ff-only --quiet
-    if ($LASTEXITCODE -ne 0) { Write-Warning 'agentic-tools-public: pull failed, installing current checkout' }
+    if (-not (Get-Command -Name git -CommandType Application -ErrorAction SilentlyContinue)) {
+        Write-Warning 'agentic-tools-public: git not found, installing current checkout'
+    } else {
+        & git -C $repo pull --ff-only --quiet
+        if ($LASTEXITCODE -ne 0) { Write-Warning 'agentic-tools-public: pull failed, installing current checkout' }
+    }
 }
 
 # Collect the files installed last time. Ignore any line that is not a plain file name,

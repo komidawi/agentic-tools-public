@@ -11,6 +11,12 @@
 # Stop on errors, unset variables and failures inside pipes.
 set -euo pipefail
 
+# mapfile and associative arrays need Bash 4 (macOS ships 3.2: install a newer bash).
+if ((BASH_VERSINFO[0] < 4)); then
+  echo "check-readme: needs Bash 4 or later, this is $BASH_VERSION" >&2
+  exit 2
+fi
+
 # The committing worktree for --staged, else the repo this script lives in.
 case "${1:-}" in
   --staged) staged=1; repo="$(git rev-parse --show-toplevel)" ;;
@@ -20,11 +26,16 @@ esac
 cd "$repo"
 
 # Rule names from the files: the index for --staged, else tracked and untracked non-ignored files.
+# Captured in a plain assignment first, so set -e stops on a git error instead of the error
+# vanishing inside a process substitution and every rule looking deleted.
 if ((staged)); then
-  mapfile -t paths < <(git ls-files --cached -- 'rules/*.md')
+  list="$(git ls-files --cached -- 'rules/*.md')"
 else
-  mapfile -t paths < <(git ls-files --cached --others --exclude-standard -- 'rules/*.md')
+  list="$(git ls-files --cached --others --exclude-standard -- 'rules/*.md')"
 fi
+# An empty list must give no entries, not one empty name.
+paths=()
+[[ -z "$list" ]] || mapfile -t paths <<< "$list"
 declare -A is_rule=()
 rules=()
 for p in "${paths[@]}"; do
