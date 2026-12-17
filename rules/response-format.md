@@ -27,12 +27,12 @@
 - Never invent numbers, versions, sources or file contents. If unsure, say so.
 - Mark guesses as guesses, and say what wasn't verified.
 - Mark where a claim comes from with one marker at the start of its line:
-  - 👁️ observed — seen first-hand in this session (file read, command output, tool result)
+  - 👀 observed — seen first-hand in this session (file read, command output, tool result)
   - 🌐 external source — written by someone else and fetched in this session (Context7 docs, web,
     a subagent's report); give the URL or library ID
   - 🧠 from memory — recalled, nothing fetched or checked in this session (training knowledge or
     memory files)
-  - 🤔 inferred — a conclusion drawn from what was observed, not seen directly
+  - ⤷ inferred — a conclusion drawn from what was observed, not seen directly
   - 👤 stated by the user — taken on trust, not checked
   - ❔ not verified — unknown or open; nobody has checked it
 - Use these markers only where the source matters (diagnoses, factual claims, status reports), not on

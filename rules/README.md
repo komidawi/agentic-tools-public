@@ -67,13 +67,13 @@ Nothing changes until you answer `!!`; an answer like `2` alone would only be a 
 
 ### With the rule
 
-> Still holds. 👁️ The failing job's log prints `openjdk 17.0.9` at line 34. `ci.yml` asks for
+> Still holds. 👀 The failing job's log prints `openjdk 17.0.9` at line 34. `ci.yml` asks for
 > Java 21, but the job runs in `container: eclipse-temurin:17`, and that image's JDK compiles the build.
 >
 > 🟡 _240k (65%)_
 
 The agent doesn't fold under pushback: it restates the claim with the evidence that supports it,
-marks where that evidence comes from (👁️ seen first-hand), and ends with the context-use line.
+marks where that evidence comes from (👀 seen first-hand), and ends with the context-use line.
 
 ## saving-instructions
 
