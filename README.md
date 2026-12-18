@@ -40,7 +40,9 @@ removed from the repository is removed from `~/.claude/rules/` on the next run.
 - `--dry-run` (`-WhatIf`) prints what would change and changes nothing.
 - `./install.sh --help` (`Get-Help ./install.ps1 -Detailed`) lists every option.
 
-## Recommended settings
+## Recommended setup
+
+### Settings
 
 The `execution-consent` rule expects questions as plain chat text, answered with short tokens
 (`1a`, `kk`, `ok all !!`). Claude Code's question tool shows pop-up choices instead, which those
@@ -53,6 +55,29 @@ tokens cannot answer, so deny it in `~/.claude/settings.json`:
   }
 }
 ```
+
+### Context7
+
+[Context7](https://github.com/upstash/context7) (by Upstash, not part of this repo) is an MCP
+server that gives the agent current, version-specific library docs, so it stops guessing APIs
+from training data. Install it from upstream:
+
+```
+npx ctx7 setup --claude
+```
+
+That sets up:
+
+- the `context7` MCP server (in `~/.claude.json`)
+- the rule `~/.claude/rules/context7.md`
+  ([upstream source](https://github.com/upstash/context7/blob/master/rules/context7-mcp.md)):
+  look up docs through Context7 before answering about or writing code with a library,
+  framework, SDK, API, CLI or cloud service, even a well-known one; skip it for refactoring and
+  general concepts
+- the `context7-mcp` skill
+
+This repo's installer does not manage that rule. The `response-format` rule's 🌐 marker covers
+Context7 lookups.
 
 ## License
 
