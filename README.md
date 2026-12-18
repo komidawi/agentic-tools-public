@@ -5,6 +5,22 @@ Rules, skills and plugins for AI coding agents (Claude Code and compatible tools
 Contents are published gradually, one rule, skill or plugin at a time, so this
 repository starts small and grows.
 
+## Install
+
+Ask your coding agent to do it. Paste this prompt:
+
+```
+Read https://github.com/komidawi/agentic-tools-public/blob/main/INSTALL.md and follow it:
+ask me what I need from this repository, then copy or adapt it for me.
+```
+
+The agent asks which rules you want, where they go, and whether to adapt them to your
+conventions, then does the copying. To pick up updates, ask again later.
+
+To keep the rules in sync automatically with a script instead, see
+[advanced-install/README.md](advanced-install/README.md). It needs a local clone and a
+`SessionStart` hook, and it installs upstream changes without review.
+
 ## Rules
 
 Rules are Markdown files for `~/.claude/rules/`, loaded into every session.
@@ -18,27 +34,6 @@ Rules are Markdown files for `~/.claude/rules/`, loaded into every session.
 | `saving-instructions` | Saves "remember / always / never" to instruction files, not memory alone. |
 | `severity-markers` | Marks findings in chat by severity: ⛔ ❗ ⚠️ ℹ️ 💬. |
 | `shell-intent-comment` | Puts an intent comment before every shell command, plus a `# risk:` line before destructive ones. |
-
-### Install
-
-Clone the repository, then run the installer from it:
-
-```
-./install.sh          # Linux, macOS, Git Bash
-./install.ps1         # Windows PowerShell 5.1 or PowerShell 7
-```
-
-Rules are copied to `~/.claude/rules/` (or `$CLAUDE_CONFIG_DIR/rules/` when that is set).
-The copied files are listed in `~/.claude/rules/.agentic-tools-public.manifest`, and the
-installer only ever replaces or deletes files in that list, so your own rules are safe. A rule
-removed from the repository is removed from `~/.claude/rules/` on the next run.
-
-- An existing rule with the same name is skipped with a warning. Pass `--adopt` (`-Adopt`)
-  to let the installer take it over.
-- `--pull` (`-Pull`) runs `git pull --ff-only` first. Running `./install.sh --pull` from a
-  Claude Code `SessionStart` hook keeps the rules up to date.
-- `--dry-run` (`-WhatIf`) prints what would change and changes nothing.
-- `./install.sh --help` (`Get-Help ./install.ps1 -Detailed`) lists every option.
 
 ## Recommended setup
 
@@ -76,7 +71,7 @@ That sets up:
   general concepts
 - the `context7-mcp` skill
 
-This repo's installer does not manage that rule. The `response-format` rule's 🌐 marker covers
+This repo's install does not manage that rule. The `response-format` rule's 🌐 marker covers
 Context7 lookups.
 
 ## License

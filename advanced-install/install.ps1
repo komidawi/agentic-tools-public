@@ -33,11 +33,19 @@ param([switch]$Pull, [switch]$Adopt)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-# This checkout, the target rules folder (CLAUDE_CONFIG_DIR overrides ~/.claude) and the manifest.
-$repo = $PSScriptRoot
+# This checkout (the parent of the advanced-install folder holding this script), the target
+# rules folder (CLAUDE_CONFIG_DIR overrides ~/.claude) and the manifest.
+$repo = Split-Path -Parent $PSScriptRoot
 $base = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
 $dest = Join-Path $base 'rules'
 $manifest = Join-Path $dest '.agentic-tools-public.manifest'
+$rules = Join-Path $repo 'rules'
+
+# Without the repo's rules folder (script copied or moved elsewhere), the run below would delete
+# every managed rule and install nothing: stop instead.
+if (-not (Test-Path -LiteralPath $rules -PathType Container)) {
+    throw "agentic-tools-public: no rules folder at $rules; run this script from advanced-install in a clone"
+}
 
 # Optionally update the checkout; a failed pull is reported and the current checkout installed.
 # -WhatIf does not reach native commands, so the pull asks ShouldProcess itself.
@@ -75,7 +83,7 @@ foreach ($name in $managed.Keys) {
 # Copy each rule; skip a file we do not own unless -Adopt was given.
 # rules/README.md documents the rules for readers; it is not a rule.
 $installed = @()
-Get-ChildItem -LiteralPath (Join-Path $repo 'rules') -Filter '*.md' -File |
+Get-ChildItem -LiteralPath $rules -Filter '*.md' -File |
     Where-Object { $_.Name -ne 'README.md' } | ForEach-Object {
     $target = Join-Path $dest $_.Name
     if ((Test-Path -LiteralPath $target) -and -not $managed.ContainsKey($_.Name) -and -not $Adopt) {

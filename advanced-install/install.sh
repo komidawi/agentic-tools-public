@@ -22,8 +22,8 @@ Copy this repo's rules to ~/.claude/rules (or $CLAUDE_CONFIG_DIR/rules).
 EOF
 }
 
-# Absolute path of this checkout (the folder holding this script).
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Absolute path of this checkout: the parent of the advanced-install/ folder holding this script.
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Target rules folder; CLAUDE_CONFIG_DIR overrides ~/.claude when set.
 dest="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rules"
 # The list of files this script owns in $dest.
@@ -40,6 +40,13 @@ for arg in "$@"; do
     *) echo "unknown option: $arg" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+# Without the repo's rules folder (script copied or moved elsewhere), the run below would delete
+# every managed rule and install nothing: stop instead.
+if [[ ! -d "$repo/rules" ]]; then
+  echo "agentic-tools-public: no rules folder at $repo/rules; run this script from advanced-install/ in a clone" >&2
+  exit 1
+fi
 
 # Print one line of the dry-run report.
 would() { echo "agentic-tools-public: would $*"; }
